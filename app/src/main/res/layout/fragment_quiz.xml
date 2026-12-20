@@ -7,12 +7,11 @@
     android:background="@color/White"
     tools:context=".Quiz.QuizFragment">
 
-    <!-- Header Toolbar (Modul 5 Tahap 2) -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/White"
+        android:background="#FFD600"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -33,14 +32,17 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="20dp"
+            android:paddingTop="8dp"
             android:paddingBottom="36dp">
 
-            <!-- Card Banner Kuis Harian Bangbo -->
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cardDailyQuiz"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="4dp"
                 android:background="@drawable/bg_card_selector"
+                android:clickable="true"
+                android:focusable="true"
                 android:padding="16dp">
 
                 <ImageView
@@ -58,12 +60,13 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="14dp"
+                    android:layout_marginEnd="8dp"
                     android:fontFamily="@font/spacegrotesk"
                     android:text="Kuis Harianmu Siap!"
                     android:textColor="@color/Black_Solid"
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/ivDailyQuizArrow"
                     app:layout_constraintStart_toEndOf="@+id/ivQuizHero"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -73,17 +76,29 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="14dp"
                     android:layout_marginTop="3dp"
+                    android:layout_marginEnd="8dp"
                     android:fontFamily="@font/plus_jakarta_sans_regular"
-                    android:text="Latih daya ingat dan kumpulkan hingga +30 XP hari ini."
+                    android:text="Ketuk di sini untuk mulai Kuis Harian dan raih +30 XP."
                     android:textColor="@color/Gray"
                     android:textSize="12sp"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/ivDailyQuizArrow"
                     app:layout_constraintStart_toEndOf="@+id/ivQuizHero"
                     app:layout_constraintTop_toBottomOf="@+id/tvHeroTitle" />
 
+                <ImageView
+                    android:id="@+id/ivDailyQuizArrow"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="Mulai Kuis Harian"
+                    android:rotation="180"
+                    android:src="@drawable/ic_arrow_back"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:tint="@color/Black_Solid" />
+
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Section 1: Filter Kategori (Modul 9 Tahap 2 ChipGroup) -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -99,6 +114,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                app:selectionRequired="true"
                 app:singleSelection="true">
 
                 <com.google.android.material.chip.Chip
@@ -122,16 +138,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Kosakata" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipListening"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Listening" />
             </com.google.android.material.chip.ChipGroup>
 
-            <!-- Section 2: Modul Latihan 6 Petak (Modul 9 Tahap 4 GridLayout) -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -151,17 +159,14 @@
                 android:textColor="@color/Gray"
                 android:textSize="12sp" />
 
-            <!-- Menu Kuis Petak dengan GridLayout 3 Kolom x 2 Baris (Modul 9 Tahap 4) -->
             <androidx.gridlayout.widget.GridLayout
                 android:id="@+id/gridQuizMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                app:columnCount="3"
-                app:rowCount="2"
+                app:columnCount="2"
                 app:useDefaultMargins="true">
 
-                <!-- Baris 1: Kolom 0 (Grammar 1) -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnQuiz1"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -178,14 +183,11 @@
                     android:textSize="11sp"
                     android:textStyle="bold"
                     app:cornerRadius="14dp"
-                    app:layout_column="0"
                     app:layout_columnWeight="1"
                     app:layout_gravity="fill_horizontal"
-                    app:layout_row="0"
                     app:strokeColor="@color/Gray_Light"
                     app:strokeWidth="1.5dp" />
 
-                <!-- Baris 1: Kolom 1 (Kosakata 1) -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnQuiz2"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -202,14 +204,11 @@
                     android:textSize="11sp"
                     android:textStyle="bold"
                     app:cornerRadius="14dp"
-                    app:layout_column="1"
                     app:layout_columnWeight="1"
                     app:layout_gravity="fill_horizontal"
-                    app:layout_row="0"
                     app:strokeColor="@color/Gray_Light"
                     app:strokeWidth="1.5dp" />
 
-                <!-- Baris 1: Kolom 2 (Tulis Kana) -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnQuiz3"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -221,67 +220,16 @@
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
                     android:padding="4dp"
-                    android:text="✍️\nTulis Kana\n+15 XP"
+                    android:text="✍️\nWriting\n+15 XP"
                     android:textColor="@color/Black_Solid"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     app:cornerRadius="14dp"
-                    app:layout_column="2"
                     app:layout_columnWeight="1"
                     app:layout_gravity="fill_horizontal"
-                    app:layout_row="0"
                     app:strokeColor="@color/Gray_Light"
                     app:strokeWidth="1.5dp" />
 
-                <!-- Baris 2: Kolom 0 (Listening) -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnQuiz4"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                    android:layout_width="0dp"
-                    android:layout_height="84dp"
-                    android:backgroundTint="@color/White"
-                    android:fontFamily="@font/spacegrotesk"
-                    android:gravity="center"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:padding="4dp"
-                    android:text="🎧\nListening\n+15 XP"
-                    android:textColor="@color/Black_Solid"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="14dp"
-                    app:layout_column="0"
-                    app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal"
-                    app:layout_row="1"
-                    app:strokeColor="@color/Gray_Light"
-                    app:strokeWidth="1.5dp" />
-
-                <!-- Baris 2: Kolom 1 (Percakapan) -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnQuiz5"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                    android:layout_width="0dp"
-                    android:layout_height="84dp"
-                    android:backgroundTint="@color/White"
-                    android:fontFamily="@font/spacegrotesk"
-                    android:gravity="center"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:padding="4dp"
-                    android:text="💬\nPercakapan\n+20 XP"
-                    android:textColor="@color/Black_Solid"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="14dp"
-                    app:layout_column="1"
-                    app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal"
-                    app:layout_row="1"
-                    app:strokeColor="@color/Gray_Light"
-                    app:strokeWidth="1.5dp" />
-
-                <!-- Baris 2: Kolom 2 (Review Akhir) -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnQuiz6"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -298,106 +246,11 @@
                     android:textSize="11sp"
                     android:textStyle="bold"
                     app:cornerRadius="14dp"
-                    app:layout_column="2"
                     app:layout_columnWeight="1"
                     app:layout_gravity="fill_horizontal"
-                    app:layout_row="1"
                     app:strokeColor="@color/Gray_Light"
                     app:strokeWidth="1.5dp" />
             </androidx.gridlayout.widget.GridLayout>
-
-            <!-- Card Banner Info Tantangan Mingguan -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:background="@drawable/bg_rounded_card"
-                android:padding="16dp">
-
-                <ImageView
-                    android:id="@+id/ivQuizMascot"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:contentDescription="Maskot Bangbo"
-                    android:src="@drawable/logo_light"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvBannerTitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:fontFamily="@font/spacegrotesk"
-                    android:text="Tantangan Mingguan Bangbo"
-                    android:textColor="@color/Black_Solid"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/ivQuizMascot"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvBannerSubtitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_marginTop="3dp"
-                    android:fontFamily="@font/plus_jakarta_sans_regular"
-                    android:text="Selesaikan 3 kuis hari ini untuk memenangkan lencana eksklusif!"
-                    android:textColor="@color/Gray"
-                    android:textSize="12sp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/ivQuizMascot"
-                    app:layout_constraintTop_toBottomOf="@+id/tvBannerTitle" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Card Info Riwayat Kuis Terakhir -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_rounded_card"
-                android:padding="16dp">
-
-                <TextView
-                    android:id="@+id/tvHistoryTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/spacegrotesk"
-                    android:text="Riwayat Latihan Terakhir"
-                    android:textColor="@color/Black_Solid"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvHistoryScore"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_chip_status"
-                    android:fontFamily="@font/jetbrainsmono"
-                    android:text="Skor: 100/100"
-                    android:textColor="@color/Green_Success"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:fontFamily="@font/plus_jakarta_sans_regular"
-                    android:text="Kosakata Dasar 1 • 10 Soal terjawab benar • +10 XP"
-                    android:textColor="@color/Gray"
-                    android:textSize="12sp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvHistoryTitle" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

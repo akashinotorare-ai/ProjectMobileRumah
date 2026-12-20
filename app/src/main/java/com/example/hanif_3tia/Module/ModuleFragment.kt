@@ -70,7 +70,7 @@ class ModuleFragment : Fragment() {
                     tab.icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_star)
                     val badge = tab.getOrCreateBadge()
                     badge.isVisible = true
-                    badge.number = 10
+                    badge.number = 6
                 }
             }
         }.attach()

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Selected state (card terpilih) -->
+
     <item android:state_selected="true">
         <shape android:shape="rectangle">
             <solid android:color="#FFFDE7" />
@@ -9,7 +9,7 @@
             <padding android:bottom="14dp" android:left="16dp" android:right="16dp" android:top="14dp" />
         </shape>
     </item>
-    <!-- Default state -->
+
     <item>
         <shape android:shape="rectangle">
             <solid android:color="@color/Surface" />

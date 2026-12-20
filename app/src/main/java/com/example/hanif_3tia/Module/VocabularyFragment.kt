@@ -1,80 +1,35 @@
 package com.example.hanif_3tia.Module
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
+import com.example.hanif_3tia.data.AppDatabase
+import com.example.hanif_3tia.data.VocabularySeeder
+import com.example.hanif_3tia.data.api.RetrofitClient
+import com.example.hanif_3tia.data.api.SessionManager
 import com.example.hanif_3tia.databinding.FragmentVocabularyBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class VocabularyFragment : Fragment() {
 
     private var _binding: FragmentVocabularyBinding? = null
     private val binding get() = _binding!!
+    private lateinit var db: AppDatabase
 
-    private val vocabularyList = listOf(
-        VocabularyModel(
-            title = "Food & Drinks",
-            subtitle = "Makanan & Minuman",
-            imageUrl = "https://picsum.photos/seed/food99/400/300",
-            count = "25 Kosakata"
-        ),
-        VocabularyModel(
-            title = "Animals & Pets",
-            subtitle = "Hewan & Peliharaan",
-            imageUrl = "https://picsum.photos/seed/animal99/400/300",
-            count = "18 Kosakata"
-        ),
-        VocabularyModel(
-            title = "Daily Activity",
-            subtitle = "Aktivitas Harian",
-            imageUrl = "https://picsum.photos/seed/activity99/400/300",
-            count = "30 Kosakata"
-        ),
-        VocabularyModel(
-            title = "Campus & Study",
-            subtitle = "Kuliah & Belajar",
-            imageUrl = "https://picsum.photos/seed/study99/400/300",
-            count = "22 Kosakata"
-        ),
-        VocabularyModel(
-            title = "Travel & Places",
-            subtitle = "Wisata & Tempat",
-            imageUrl = "https://picsum.photos/seed/travel99/400/300",
-            count = "20 Kosakata"
-        ),
-        VocabularyModel(
-            title = "Feelings & Mood",
-            subtitle = "Emosi & Perasaan",
-            imageUrl = "https://picsum.photos/seed/mood99/400/300",
-            count = "15 Kosakata"
-        ),
-        VocabularyModel(
-            title = "Weather & Nature",
-            subtitle = "Cuaca & Alam",
-            imageUrl = "https://picsum.photos/seed/nature99/400/300",
-            count = "14 Kosakata"
-        ),
-        VocabularyModel(
-            title = "Family & People",
-            subtitle = "Keluarga & Orang",
-            imageUrl = "https://picsum.photos/seed/family99/400/300",
-            count = "16 Kosakata"
-        ),
-        VocabularyModel(
-            title = "Shopping & Items",
-            subtitle = "Belanja & Benda",
-            imageUrl = "https://picsum.photos/seed/shop99/400/300",
-            count = "28 Kosakata"
-        ),
-        VocabularyModel(
-            title = "Technology & Work",
-            subtitle = "Teknologi & Kerja",
-            imageUrl = "https://picsum.photos/seed/tech99/400/300",
-            count = "24 Kosakata"
-        )
+    private val baseCategories = listOf(
+        Triple("Food & Drinks", "Makanan & Minuman", "https://picsum.photos/seed/food99/400/300"),
+        Triple("Daily Activity", "Aktivitas Harian", "https://picsum.photos/seed/activity99/400/300"),
+        Triple("Campus & Study", "Kuliah & Belajar", "https://picsum.photos/seed/study99/400/300"),
+        Triple("Travel & Places", "Wisata & Tempat", "https://picsum.photos/seed/travel99/400/300"),
+        Triple("Feelings & Mood", "Emosi & Perasaan", "https://picsum.photos/seed/mood99/400/300"),
+        Triple("Technology & Work", "Teknologi & Kerja", "https://picsum.photos/seed/tech99/400/300")
     )
 
     override fun onCreateView(
@@ -88,18 +43,72 @@ class VocabularyFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        db = AppDatabase.getInstance(requireContext())
+        binding.rvVocabulary.layoutManager = GridLayoutManager(requireContext(), 2)
+    }
 
-        val vocabularyAdapter = VocabularyAdapter(vocabularyList) { item ->
-            Toast.makeText(
-                requireContext(),
-                "Membuka Materi: ${item.title} (${item.subtitle})",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
+    override fun onResume() {
+        super.onResume()
+        loadCategories()
+    }
 
-        binding.rvVocabulary.apply {
-            layoutManager = GridLayoutManager(requireContext(), 2)
-            adapter = vocabularyAdapter
+    private fun loadCategories() {
+        val ctx = context ?: return
+        viewLifecycleOwner.lifecycleScope.launch {
+            val categoriesWithCounts = try {
+                val items = RetrofitClient.apiService.getVocabularyItems(
+                    apiKey = RetrofitClient.API_KEY
+                )
+                val userId = SessionManager.getUserId(ctx)
+                val bearer = SessionManager.getBearerToken(ctx)
+                val memorizedIds = if (!userId.isNullOrBlank() && !bearer.isNullOrBlank()) {
+                    try {
+                        RetrofitClient.apiService.getUserVocabProgress(
+                            apiKey = RetrofitClient.API_KEY,
+                            bearer = bearer,
+                            userIdFilter = "eq.$userId"
+                        ).filter { it.isMemorized }.map { it.vocabularyId }.toSet()
+                    } catch (_: Exception) {
+                        emptySet()
+                    }
+                } else {
+                    emptySet()
+                }
+                baseCategories.map { (title, subtitle, imageUrl) ->
+                    val inCategory = items.filter { it.category == title }
+                    val total = inCategory.size
+                    val memorized = inCategory.count { memorizedIds.contains(it.id) }
+                    VocabularyModel(
+                        title = title,
+                        subtitle = subtitle,
+                        imageUrl = imageUrl,
+                        count = "$memorized/$total Hafal"
+                    )
+                }
+            } catch (_: Exception) {
+                withContext(Dispatchers.IO) {
+                    val dao = db.vocabularyDao()
+                    VocabularySeeder.seedIfEmpty(dao)
+                    baseCategories.map { (title, subtitle, imageUrl) ->
+                        val total = dao.countByCategory(title)
+                        val memorized = dao.countMemorizedByCategory(title)
+                        VocabularyModel(
+                            title = title,
+                            subtitle = subtitle,
+                            imageUrl = imageUrl,
+                            count = "$memorized/$total Hafal"
+                        )
+                    }
+                }
+            }
+            if (_binding == null) return@launch
+            binding.rvVocabulary.adapter = VocabularyAdapter(categoriesWithCounts) { item ->
+                val intent = Intent(requireContext(), VocabularyDetailActivity::class.java).apply {
+                    putExtra("CATEGORY_NAME", item.title)
+                    putExtra("CATEGORY_SUBTITLE", item.subtitle)
+                }
+                startActivity(intent)
+            }
         }
     }
 

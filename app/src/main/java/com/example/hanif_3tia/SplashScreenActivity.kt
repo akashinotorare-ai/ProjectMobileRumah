@@ -22,7 +22,6 @@ class SplashScreenActivity : AppCompatActivity() {
             insets
         }
 
-        // Modul 6 Tahap 3.4: Pengecekan isLogin di Splash Screen
         val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
         val isLogin = sharedPref.getBoolean("isLogin", false)
 

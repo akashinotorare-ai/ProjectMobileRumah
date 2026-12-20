@@ -8,19 +8,18 @@
     android:background="@color/White"
     tools:context=".Quiz.QuizSessionActivity">
 
-    <!-- Header: Tombol Tutup & Progress Bar Soal -->
     <ImageView
         android:id="@+id/btnClose"
         android:layout_width="36dp"
         android:layout_height="36dp"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="24dp"
         android:contentDescription="Tutup Kuis"
         android:padding="6dp"
         android:src="@drawable/ic_arrow_back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/Gray" />
+        app:tint="@color/Black_Solid" />
 
     <ProgressBar
         android:id="@+id/progressBarQuiz"
@@ -42,7 +41,7 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="20dp"
         android:fontFamily="@font/jetbrainsmono"
-        android:text="❤️ 5"
+        android:text="❤️ 3"
         android:textColor="@color/Red_Error"
         android:textSize="14sp"
         android:textStyle="bold"
@@ -50,29 +49,42 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/btnClose" />
 
-    <!-- Instruksi Soal -->
+    <TextView
+        android:id="@+id/tvQuestionCounter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_chip_status"
+        android:fontFamily="@font/spacegrotesk"
+        android:text="Grammar 1 • Soal 1/3"
+        android:textColor="@color/Black_Solid"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnClose" />
+
     <TextView
         android:id="@+id/tvPromptTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="24dp"
-        android:layout_marginTop="28dp"
+        android:layout_marginTop="12dp"
         android:fontFamily="@font/spacegrotesk"
         android:text="Pilih terjemahan yang tepat:"
         android:textColor="@color/Black_Solid"
-        android:textSize="22sp"
+        android:textSize="20sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnClose" />
+        app:layout_constraintTop_toBottomOf="@+id/tvQuestionCounter" />
 
-    <!-- Area Maskot Bangboo & Balon Ucapan Soal -->
     <LinearLayout
         android:id="@+id/layoutQuestionBubble"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="24dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="16dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
@@ -81,33 +93,33 @@
 
         <ImageView
             android:id="@+id/ivMascotQuiz"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:contentDescription="Maskot Bangboo"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="Maskot Bangbo"
             android:src="@drawable/logo_light" />
 
         <TextView
             android:id="@+id/tvQuestionWord"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
             android:background="@drawable/bg_rounded_card"
             android:fontFamily="@font/spacegrotesk"
-            android:paddingHorizontal="16dp"
+            android:paddingHorizontal="14dp"
             android:paddingVertical="12dp"
-            android:text="Good Morning (おはよう)"
+            android:text="Good Morning"
             android:textColor="@color/Black_Solid"
-            android:textSize="18sp"
+            android:textSize="16sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- 4 Pilihan Jawaban (MaterialButton) -->
     <LinearLayout
         android:id="@+id/layoutOptions"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="24dp"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="24dp"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -117,11 +129,16 @@
             android:id="@+id/btnOption1"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginBottom="12dp"
+            android:layout_height="wrap_content"
+            android:minHeight="52dp"
+            android:layout_marginBottom="10dp"
             android:fontFamily="@font/plus_jakarta_sans_regular"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingVertical="12dp"
             android:text="A. Selamat Siang"
             android:textAlignment="viewStart"
+            android:textAllCaps="false"
             android:textColor="@color/Black_Solid"
             android:textSize="14sp"
             app:cornerRadius="16dp"
@@ -132,11 +149,16 @@
             android:id="@+id/btnOption2"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginBottom="12dp"
+            android:layout_height="wrap_content"
+            android:minHeight="52dp"
+            android:layout_marginBottom="10dp"
             android:fontFamily="@font/plus_jakarta_sans_regular"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingVertical="12dp"
             android:text="B. Selamat Pagi"
             android:textAlignment="viewStart"
+            android:textAllCaps="false"
             android:textColor="@color/Black_Solid"
             android:textSize="14sp"
             app:cornerRadius="16dp"
@@ -147,11 +169,16 @@
             android:id="@+id/btnOption3"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginBottom="12dp"
+            android:layout_height="wrap_content"
+            android:minHeight="52dp"
+            android:layout_marginBottom="10dp"
             android:fontFamily="@font/plus_jakarta_sans_regular"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingVertical="12dp"
             android:text="C. Terima Kasih"
             android:textAlignment="viewStart"
+            android:textAllCaps="false"
             android:textColor="@color/Black_Solid"
             android:textSize="14sp"
             app:cornerRadius="16dp"
@@ -162,10 +189,15 @@
             android:id="@+id/btnOption4"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
+            android:layout_height="wrap_content"
+            android:minHeight="52dp"
             android:fontFamily="@font/plus_jakarta_sans_regular"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingVertical="12dp"
             android:text="D. Selamat Tinggal"
             android:textAlignment="viewStart"
+            android:textAllCaps="false"
             android:textColor="@color/Black_Solid"
             android:textSize="14sp"
             app:cornerRadius="16dp"
@@ -173,7 +205,6 @@
             app:strokeWidth="1.5dp" />
     </LinearLayout>
 
-    <!-- Bottom Feedback Sheet (Tampil saat jawaban diperiksa) -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutFeedback"
         android:layout_width="match_parent"
@@ -201,7 +232,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:fontFamily="@font/plus_jakarta_sans_regular"
-            android:text="Good Morning / おはよう (Ohayou) digunakan sebagai sapaan pagi hari."
+            android:text="Good Morning digunakan sebagai sapaan pagi hari dalam Bahasa Inggris."
             android:textColor="#05603A"
             android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -225,7 +256,6 @@
             app:layout_constraintTop_toBottomOf="@+id/tvFeedbackExplanation" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Tombol PERIKSA (saat belum ada feedback) -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCheckAnswer"
         style="@style/Widget.MaterialComponents.Button"

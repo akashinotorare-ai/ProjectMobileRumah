@@ -34,4 +34,3 @@
         app:layout_constraintStart_toEndOf="@+id/avatarImg"
         app:layout_constraintTop_toBottomOf="@+id/textSender" />
 </androidx.constraintlayout.widget.ConstraintLayout>
-

@@ -1,105 +1,32 @@
 package com.example.hanif_3tia.Module
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.hanif_3tia.data.AppDatabase
+import com.example.hanif_3tia.data.VocabularySeeder
+import com.example.hanif_3tia.data.api.RetrofitClient
+import com.example.hanif_3tia.data.api.SessionManager
+import com.example.hanif_3tia.data.entity.VocabularyEntity
 import com.example.hanif_3tia.databinding.FragmentDictionaryBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class DictionaryFragment : Fragment() {
 
     private var _binding: FragmentDictionaryBinding? = null
     private val binding get() = _binding!!
-
-    private val dictionaryList = listOf(
-        DictionaryModel(
-            word = "Arigatou",
-            phonetic = "ありがとう (a-ri-ga-tou)",
-            meaning = "Terima kasih (Thank you)",
-            example = "Doumo arigatou gozaimasu - Terima kasih banyak.",
-            partOfSpeech = "Ungkapan"
-        ),
-        DictionaryModel(
-            word = "Konnichiwa",
-            phonetic = "こんにちは (kon-ni-chi-wa)",
-            meaning = "Halo / Selamat siang (Hello / Good afternoon)",
-            example = "Minasan, konnichiwa! - Halo semuanya!",
-            partOfSpeech = "Salam"
-        ),
-        DictionaryModel(
-            word = "Sayounara",
-            phonetic = "さようなら (sa-you-na-ra)",
-            meaning = "Selamat tinggal (Goodbye)",
-            example = "Mata ashita, sayounara - Sampai jumpa besok, selamat tinggal.",
-            partOfSpeech = "Salam"
-        ),
-        DictionaryModel(
-            word = "Ganbatte",
-            phonetic = "がんばって (gan-bat-te)",
-            meaning = "Semangat / Berjuanglah (Do your best)",
-            example = "Kyou mo ichinichi ganbatte kudasai! - Hari ini juga tetap semangat!",
-            partOfSpeech = "Seruan"
-        ),
-        DictionaryModel(
-            word = "Oyasumi",
-            phonetic = "おやすみ (o-ya-su-mi)",
-            meaning = "Selamat beristirahat / Selamat malam (Good night)",
-            example = "Oyasuminasai, yoi yume wo - Selamat tidur, mimpi indah.",
-            partOfSpeech = "Salam"
-        ),
-        DictionaryModel(
-            word = "Gomen nasai",
-            phonetic = "ごめんなさい (go-men-na-sa-i)",
-            meaning = "Mohon maaf (I am sorry)",
-            example = "Okurete gomen nasai - Maaf saya terlambat.",
-            partOfSpeech = "Ungkapan"
-        ),
-        DictionaryModel(
-            word = "Onegai",
-            phonetic = "おねがい (o-ne-ga-i)",
-            meaning = "Tolong / Mohon bantuannya (Please)",
-            example = "Kore wo onegai shimasu - Tolong bantu saya dengan ini.",
-            partOfSpeech = "Kata Benda"
-        ),
-        DictionaryModel(
-            word = "Subarashii",
-            phonetic = "すばらしい (su-ba-ra-shi-i)",
-            meaning = "Luar biasa / Hebat (Wonderful / Amazing)",
-            example = "Kimi no seiseki wa subarashii desu! - Nilaimu sangat luar biasa!",
-            partOfSpeech = "Kata Sifat"
-        ),
-        DictionaryModel(
-            word = "Oishii",
-            phonetic = "おいしい (o-i-shi-i)",
-            meaning = "Enak / Lezat (Delicious)",
-            example = "Kono ramen wa totemo oishii desu - Ramen ini sangat lezat.",
-            partOfSpeech = "Kata Sifat"
-        ),
-        DictionaryModel(
-            word = "Tomodachi",
-            phonetic = "ともだち (to-mo-da-chi)",
-            meaning = "Teman / Sahabat (Friend)",
-            example = "Bokutachi wa tomodachi desu - Kita adalah teman.",
-            partOfSpeech = "Kata Benda"
-        ),
-        DictionaryModel(
-            word = "Sensei",
-            phonetic = "せんせい (sen-se-i)",
-            meaning = "Guru / Dosen / Pengajar (Teacher / Professor)",
-            example = "Sensei, shitsumon ga arimasu - Pak/Bu Guru, saya punya pertanyaan.",
-            partOfSpeech = "Kata Benda"
-        ),
-        DictionaryModel(
-            word = "Daijoubu",
-            phonetic = "だいじょうぶ (dai-jou-bu)",
-            meaning = "Tidak apa-apa / Aman (It's okay / Fine)",
-            example = "Daijoubu desu ka? - Apakah kamu baik-baik saja?",
-            partOfSpeech = "Kata Sifat"
-        )
-    )
+    private lateinit var db: AppDatabase
+    private lateinit var dictionaryAdapter: DictionaryAdapter
+    private var currentQuery: String = ""
+    private var cachedWords: List<VocabularyEntity> = emptyList()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -113,18 +40,94 @@ class DictionaryFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val dictionaryAdapter = DictionaryAdapter(dictionaryList) { item ->
-            Toast.makeText(
-                requireContext(),
-                "Kamus: ${item.word} = ${item.meaning}",
-                Toast.LENGTH_SHORT
-            ).show()
+        db = AppDatabase.getInstance(requireContext())
+
+        dictionaryAdapter = DictionaryAdapter(emptyList()) { item ->
+            val intent = Intent(requireContext(), ModuleActivity::class.java).apply {
+                putExtra("VOCAB_ID", item.id)
+                putExtra("SENDER", item.word)
+                putExtra("PHONETIC", item.phonetic)
+                putExtra("MESSAGE", item.meaning)
+                putExtra("EXAMPLE", item.example)
+            }
+            startActivity(intent)
         }
 
         binding.rvDictionary.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = dictionaryAdapter
         }
+
+        binding.etSearchWord.doAfterTextChanged { text ->
+            currentQuery = text?.toString()?.trim() ?: ""
+            applySearchFilter()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadDictionaryWords()
+    }
+
+    private fun loadDictionaryWords() {
+        val ctx = context ?: return
+        viewLifecycleOwner.lifecycleScope.launch {
+            val remoteList = try {
+                val items = RetrofitClient.apiService.getVocabularyItems(
+                    apiKey = RetrofitClient.API_KEY
+                )
+                val userId = SessionManager.getUserId(ctx)
+                val bearer = SessionManager.getBearerToken(ctx)
+                val memorizedIds = if (!userId.isNullOrBlank() && !bearer.isNullOrBlank()) {
+                    try {
+                        RetrofitClient.apiService.getUserVocabProgress(
+                            apiKey = RetrofitClient.API_KEY,
+                            bearer = bearer,
+                            userIdFilter = "eq.$userId"
+                        ).filter { it.isMemorized }.map { it.vocabularyId }.toSet()
+                    } catch (_: Exception) {
+                        emptySet()
+                    }
+                } else {
+                    emptySet()
+                }
+                items.map {
+                    VocabularyEntity(
+                        id = it.id.toInt(),
+                        word = it.word,
+                        phonetic = it.phonetic,
+                        meaning = it.meaning,
+                        example = it.example,
+                        partOfSpeech = it.partOfSpeech,
+                        category = it.category,
+                        isMemorized = memorizedIds.contains(it.id)
+                    )
+                }
+            } catch (_: Exception) {
+                withContext(Dispatchers.IO) {
+                    val dao = db.vocabularyDao()
+                    VocabularySeeder.seedIfEmpty(dao)
+                    dao.getAll()
+                }
+            }
+
+            if (_binding == null) return@launch
+            cachedWords = remoteList
+            applySearchFilter()
+        }
+    }
+
+    private fun applySearchFilter() {
+        val filtered = if (currentQuery.isBlank()) {
+            cachedWords
+        } else {
+            cachedWords.filter {
+                it.word.contains(currentQuery, ignoreCase = true) ||
+                    it.meaning.contains(currentQuery, ignoreCase = true)
+            }
+        }
+        dictionaryAdapter.updateData(filtered)
+        binding.tvEmptySearch.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
     }
 
     override fun onDestroyView() {

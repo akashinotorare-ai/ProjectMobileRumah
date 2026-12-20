@@ -3,16 +3,14 @@ package com.example.hanif_3tia.Note
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.example.hanif_3tia.data.entity.NoteEntity
+import com.example.hanif_3tia.data.model.StudyNoteDto
 import com.example.hanif_3tia.databinding.ItemNoteBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 class NoteAdapter(
-    private val notes: List<NoteEntity>,
-    private val onDelete: (NoteEntity) -> Unit
+    private val notes: List<StudyNoteDto>,
+    private val onEdit: (StudyNoteDto) -> Unit,
+    private val onDelete: (StudyNoteDto) -> Unit
 ) : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
 
     class NoteViewHolder(val binding: ItemNoteBinding) :
@@ -31,14 +29,20 @@ class NoteAdapter(
             tvTitle.text = note.title
             tvContent.text = note.content
             tvCategory.text = note.category
+            tvDate.text = if (!note.createdAt.isNullOrBlank()) {
+                "Dibuat: ${note.createdAt.take(10)}"
+            } else {
+                "Tersimpan di Supabase"
+            }
 
-            val sdf = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault())
-            tvDate.text = "Dibuat: ${sdf.format(Date(note.createdAt))}"
+            root.setOnClickListener {
+                onEdit(note)
+            }
 
             btnDelete.setOnClickListener {
                 MaterialAlertDialogBuilder(holder.itemView.context)
                     .setTitle("Hapus Catatan")
-                    .setMessage("Yakin ingin menghapus catatan \"${note.title}\"? Data akan dihapus permanen dari Room Database.")
+                    .setMessage("Yakin ingin menghapus catatan \"${note.title}\"?")
                     .setPositiveButton("Ya") { _, _ -> onDelete(note) }
                     .setNegativeButton("Batal", null)
                     .show()

@@ -8,17 +8,14 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import com.example.hanif_3tia.data.AppDatabase
-import com.example.hanif_3tia.data.entity.NoteEntity
+import com.example.hanif_3tia.data.api.RetrofitClient
+import com.example.hanif_3tia.data.api.SessionManager
 import com.example.hanif_3tia.databinding.ActivityNoteFormBinding
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class NoteFormActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityNoteFormBinding
-    private lateinit var db: AppDatabase
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,21 +30,29 @@ class NoteFormActivity : AppCompatActivity() {
             insets
         }
 
+        val isEdit = intent.hasExtra("NOTE_ID")
+        val noteId = intent.getLongExtra("NOTE_ID", 0L)
+
+        binding.toolbar.title = if (isEdit) "Edit Catatan Belajar" else "Tambah Catatan Belajar"
+        binding.btnSaveNote.text = if (isEdit) "Update Catatan" else "Simpan Catatan"
         binding.toolbar.setNavigationOnClickListener {
             finish()
         }
 
-        db = AppDatabase.getInstance(this)
-
         val categories = arrayOf(
-            "🇯🇵 Bahasa Jepang",
-            "🇬🇧 Bahasa Inggris",
-            "⚡ Tips Belajar",
-            "📚 Tata Bahasa",
-            "📝 Kosakata Baru"
+            "📖 Grammar",
+            "📝 Vocabulary",
+            "✍️ Writing",
+            "⚡ Tips Belajar"
         )
         val categoryAdapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, categories)
         binding.actvCategory.setAdapter(categoryAdapter)
+
+        if (isEdit) {
+            binding.etTitle.setText(intent.getStringExtra("NOTE_TITLE"))
+            binding.actvCategory.setText(intent.getStringExtra("NOTE_CATEGORY"), false)
+            binding.etContent.setText(intent.getStringExtra("NOTE_CONTENT"))
+        }
 
         binding.btnSaveNote.setOnClickListener {
             val title = binding.etTitle.text.toString().trim()
@@ -59,27 +64,58 @@ class NoteFormActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            val userId = SessionManager.getUserId(this)
+            val bearer = SessionManager.getBearerToken(this)
+            if (userId.isNullOrBlank() || bearer.isNullOrBlank()) {
+                Toast.makeText(this, "Silakan login terlebih dahulu!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
             binding.btnSaveNote.isEnabled = false
 
             lifecycleScope.launch {
                 try {
-                    withContext(Dispatchers.IO) {
-                        db.noteDao().insert(
-                            NoteEntity(
-                                title = title,
-                                content = content,
-                                category = category,
-                                createdAt = System.currentTimeMillis()
+                    val response = if (isEdit && noteId > 0L) {
+                        RetrofitClient.apiService.editStudyNote(
+                            apiKey = RetrofitClient.API_KEY,
+                            bearer = bearer,
+                            idFilter = "eq.$noteId",
+                            body = mapOf(
+                                "title" to title,
+                                "category" to category,
+                                "content" to content
+                            )
+                        )
+                    } else {
+                        RetrofitClient.apiService.addStudyNote(
+                            apiKey = RetrofitClient.API_KEY,
+                            bearer = bearer,
+                            body = mapOf(
+                                "user_id" to userId,
+                                "title" to title,
+                                "category" to category,
+                                "content" to content
                             )
                         )
                     }
-                    Toast.makeText(this@NoteFormActivity, "Catatan berhasil disimpan ke Room!", Toast.LENGTH_SHORT).show()
-                    finish()
+
+                    if (response.isSuccessful) {
+                        val msg = if (isEdit) "Catatan diperbarui!" else "Catatan berhasil disimpan!"
+                        Toast.makeText(this@NoteFormActivity, msg, Toast.LENGTH_SHORT).show()
+                        finish()
+                    } else {
+                        binding.btnSaveNote.isEnabled = true
+                        Toast.makeText(
+                            this@NoteFormActivity,
+                            "Gagal menyimpan (${response.code()})",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
                 } catch (e: Exception) {
                     binding.btnSaveNote.isEnabled = true
                     Toast.makeText(
                         this@NoteFormActivity,
-                        "Gagal menyimpan catatan: ${e.message}",
+                        "Koneksi ke Supabase gagal",
                         Toast.LENGTH_SHORT
                     ).show()
                 }

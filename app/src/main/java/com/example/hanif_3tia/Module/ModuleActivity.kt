@@ -1,21 +1,25 @@
 package com.example.hanif_3tia.Module
 
 import android.os.Bundle
-import android.speech.tts.TextToSpeech
-import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import com.example.hanif_3tia.R
+import com.example.hanif_3tia.data.AppDatabase
+import com.example.hanif_3tia.data.api.RetrofitClient
+import com.example.hanif_3tia.data.api.SessionManager
 import com.example.hanif_3tia.databinding.ActivityModuleBinding
-import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-class ModuleActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
+class ModuleActivity : AppCompatActivity() {
     private lateinit var binding: ActivityModuleBinding
-    private var tts: TextToSpeech? = null
-    private var wordToSpeak: String = ""
+    private lateinit var db: AppDatabase
+    private var vocabId: Int = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,66 +34,108 @@ class ModuleActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             insets
         }
 
-        // Toolbar Modul 5 & Back Navigation
-        binding.toolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material)
+        binding.toolbar.setNavigationIcon(R.drawable.ic_arrow_back)
         binding.toolbar.setNavigationOnClickListener {
             finish()
         }
 
-        // Ambil data intent dari ListView ModuleAdapter
-        val sender = intent.getStringExtra("SENDER") ?: "Kosakata"
-        val message = intent.getStringExtra("MESSAGE") ?: "Penjelasan kata"
+        db = AppDatabase.getInstance(this)
 
-        wordToSpeak = sender
+        vocabId = intent.getIntExtra("VOCAB_ID", -1)
+        val sender = intent.getStringExtra("SENDER") ?: "Appreciate"
+        val message = intent.getStringExtra("MESSAGE") ?: "Menghargai / Berterima kasih"
+        val example = intent.getStringExtra("EXAMPLE")
+            ?: "\"Good morning, everyone! Let's practice speaking English with Bangbo today!\""
+
         binding.sender.text = sender
         binding.message.text = message
+        binding.tvExampleSentence.text = example
 
-        // Inisialisasi TextToSpeech untuk fitur Dengar (Audio)
-        tts = TextToSpeech(this, this)
-
-        // Fitur 1: Bantu Baca (Furigana / Romaji Toggle)
-        binding.btnBantuBaca.setOnClickListener {
-            if (binding.tvBantuBacaText.visibility == View.VISIBLE) {
-                binding.tvBantuBacaText.visibility = View.GONE
-                binding.btnBantuBaca.text = "BANTU BACA"
-            } else {
-                binding.tvBantuBacaText.visibility = View.VISIBLE
-                binding.tvBantuBacaText.text = "Pelafalan: [$sender]"
-                binding.btnBantuBaca.text = "SEMBUNYIKAN"
+        if (vocabId > 0) {
+            lifecycleScope.launch {
+                val memorizedRemote = try {
+                    val userId = SessionManager.getUserId(this@ModuleActivity)
+                    val bearer = SessionManager.getBearerToken(this@ModuleActivity)
+                    if (!userId.isNullOrBlank() && !bearer.isNullOrBlank()) {
+                        RetrofitClient.apiService.getUserVocabProgress(
+                            apiKey = RetrofitClient.API_KEY,
+                            bearer = bearer,
+                            userIdFilter = "eq.$userId"
+                        ).any { it.vocabularyId == vocabId.toLong() && it.isMemorized }
+                    } else {
+                        false
+                    }
+                } catch (_: Exception) {
+                    withContext(Dispatchers.IO) {
+                        db.vocabularyDao().getById(vocabId)?.isMemorized == true
+                    }
+                }
+                if (memorizedRemote) {
+                    setAlreadyMemorizedUI()
+                }
             }
         }
 
-        // Fitur 2: Audio Pelafalan (TTS)
-        binding.btnAudio.setOnClickListener {
-            speakWord(wordToSpeak)
-        }
-
-        // Fitur 3: Tandai Sudah Dihafal (+5 XP ke SharedPreferences)
         binding.btnMarkMemorized.setOnClickListener {
-            val pref = getSharedPreferences("user_pref", MODE_PRIVATE)
-            val currentXp = pref.getInt("user_xp", 1420)
-            pref.edit().putInt("user_xp", currentXp + 5).apply()
-
             binding.btnMarkMemorized.isEnabled = false
-            binding.btnMarkMemorized.text = "✓ SUDAH DIHAFAL (+5 XP)"
-            binding.btnMarkMemorized.setBackgroundColor(getColor(R.color.Gray_Light))
-            Toast.makeText(this, "Hebat! +5 XP ditambahkan ke profilmu 🎉", Toast.LENGTH_SHORT).show()
+            lifecycleScope.launch {
+                val userId = SessionManager.getUserId(this@ModuleActivity)
+                val bearer = SessionManager.getBearerToken(this@ModuleActivity)
+
+                if (vocabId > 0 && !userId.isNullOrBlank() && !bearer.isNullOrBlank()) {
+                    try {
+                        RetrofitClient.apiService.markVocabMemorized(
+                            apiKey = RetrofitClient.API_KEY,
+                            bearer = bearer,
+                            body = mapOf(
+                                "user_id" to userId,
+                                "vocabulary_id" to vocabId.toLong(),
+                                "is_memorized" to true
+                            )
+                        )
+                    } catch (_: Exception) {
+                    }
+                }
+
+                if (vocabId > 0) {
+                    withContext(Dispatchers.IO) {
+                        db.vocabularyDao().markAsMemorized(vocabId)
+                    }
+                }
+
+                val pref = SessionManager.getPrefs(this@ModuleActivity)
+                val newXp = pref.getInt("user_xp", 0) + 5
+                val newDailyXp = pref.getInt("daily_xp", 0) + 5
+                pref.edit()
+                    .putInt("user_xp", newXp)
+                    .putInt("daily_xp", newDailyXp)
+                    .apply()
+
+                if (!userId.isNullOrBlank() && !bearer.isNullOrBlank()) {
+                    try {
+                        RetrofitClient.apiService.updateProfile(
+                            apiKey = RetrofitClient.API_KEY,
+                            bearer = bearer,
+                            idFilter = "eq.$userId",
+                            body = mapOf("user_xp" to newXp)
+                        )
+                    } catch (_: Exception) {
+                    }
+                }
+
+                setAlreadyMemorizedUI()
+                Toast.makeText(
+                    this@ModuleActivity,
+                    "Hebat! Kata tersimpan sebagai dihafal (+5 XP)",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
         }
     }
 
-    override fun onInit(status: Int) {
-        if (status == TextToSpeech.SUCCESS) {
-            tts?.language = Locale.ENGLISH
-        }
-    }
-
-    private fun speakWord(text: String) {
-        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, null)
-    }
-
-    override fun onDestroy() {
-        tts?.stop()
-        tts?.shutdown()
-        super.onDestroy()
+    private fun setAlreadyMemorizedUI() {
+        binding.btnMarkMemorized.isEnabled = false
+        binding.btnMarkMemorized.text = "✓ SUDAH DIHAFAL"
+        binding.btnMarkMemorized.setBackgroundColor(getColor(R.color.Gray_Light))
     }
 }

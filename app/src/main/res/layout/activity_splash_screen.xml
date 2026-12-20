@@ -41,7 +41,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:fontFamily="@font/plus_jakarta_sans_regular"
-        android:text="Belajar Bahasa Seru Bersama Bangbo"
+        android:text="Belajar Bahasa Inggris Seru Bersama Bangbo"
         android:textColor="@color/Gray"
         android:textSize="14sp"
         app:layout_constraintBottom_toBottomOf="parent"

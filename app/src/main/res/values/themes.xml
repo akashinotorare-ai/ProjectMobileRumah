@@ -1,15 +1,37 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+
     <style name="Base.Theme.Hanif_3TIA" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/Yellow</item>
-        <item name="colorOnPrimary">@color/Black_Solid</item>
+        <item name="colorPrimary">@color/Black_Solid</item>
+        <item name="colorOnPrimary">@color/White</item>
+        <item name="colorAccent">@color/Black_Solid</item>
         <item name="android:windowBackground">@color/White</item>
         <item name="android:statusBarColor">@color/White</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans_regular</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.Hanif_3TIA.AlertDialog</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Hanif_3TIA.MaterialAlertDialog</item>
     </style>
 
     <style name="Theme.Hanif_3TIA" parent="Base.Theme.Hanif_3TIA" />
+
+    <style name="ThemeOverlay.Hanif_3TIA.AlertDialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="colorPrimary">@color/Black_Solid</item>
+        <item name="colorAccent">@color/Black_Solid</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Hanif_3TIA.DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Hanif_3TIA.DialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Hanif_3TIA.DialogButton</item>
+    </style>
+
+    <style name="ThemeOverlay.Hanif_3TIA.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/Black_Solid</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Hanif_3TIA.DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Hanif_3TIA.DialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Hanif_3TIA.DialogButton</item>
+    </style>
+
+    <style name="Widget.Hanif_3TIA.DialogButton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/Black_Solid</item>
+    </style>
 
     <style name="ThemeOverlay.Hanif_3TIA.FullscreenContainer" parent="">
         <item name="fullscreenBackgroundColor">@color/light_blue_600</item>

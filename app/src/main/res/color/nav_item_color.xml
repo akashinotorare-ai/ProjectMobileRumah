@@ -3,4 +3,3 @@
     <item android:color="@color/Black_Solid" android:state_checked="true" />
     <item android:color="@color/Gray" />
 </selector>
-

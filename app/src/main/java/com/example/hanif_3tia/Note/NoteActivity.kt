@@ -10,20 +10,17 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.hanif_3tia.data.AppDatabase
-import com.example.hanif_3tia.data.entity.NoteEntity
+import com.example.hanif_3tia.data.api.RetrofitClient
+import com.example.hanif_3tia.data.api.SessionManager
+import com.example.hanif_3tia.data.model.StudyNoteDto
 import com.example.hanif_3tia.databinding.ActivityNoteBinding
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
-// Modul 12: Halaman daftar Catatan Belajar Room Database
 class NoteActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityNoteBinding
-    private lateinit var db: AppDatabase
     private lateinit var adapter: NoteAdapter
-    private val notes = mutableListOf<NoteEntity>()
+    private val notes = mutableListOf<StudyNoteDto>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,23 +35,21 @@ class NoteActivity : AppCompatActivity() {
             insets
         }
 
-
         binding.toolbar.setNavigationOnClickListener {
             finish()
         }
 
-        db = AppDatabase.getInstance(this)
-
-        adapter = NoteAdapter(notes) { note ->
-            deleteNote(note)
-        }
+        adapter = NoteAdapter(
+            notes = notes,
+            onEdit = { note -> openForm(note) },
+            onDelete = { note -> deleteNote(note) }
+        )
 
         binding.rvNotes.layoutManager = LinearLayoutManager(this)
-
         binding.rvNotes.adapter = adapter
 
         binding.fabAddNote.setOnClickListener {
-            startActivity(Intent(this, NoteFormActivity::class.java))
+            openForm(null)
         }
     }
 
@@ -63,17 +58,37 @@ class NoteActivity : AppCompatActivity() {
         fetchNotes()
     }
 
+    private fun openForm(note: StudyNoteDto?) {
+        val intent = Intent(this, NoteFormActivity::class.java)
+        if (note?.id != null) {
+            intent.putExtra("NOTE_ID", note.id)
+            intent.putExtra("NOTE_TITLE", note.title)
+            intent.putExtra("NOTE_CATEGORY", note.category)
+            intent.putExtra("NOTE_CONTENT", note.content)
+        }
+        startActivity(intent)
+    }
+
     private fun fetchNotes() {
+        val userId = SessionManager.getUserId(this)
+        val bearer = SessionManager.getBearerToken(this)
+        if (userId.isNullOrBlank() || bearer.isNullOrBlank()) {
+            binding.layoutEmpty.visibility = View.VISIBLE
+            binding.rvNotes.visibility = View.GONE
+            return
+        }
+
         lifecycleScope.launch {
             try {
-                val result = withContext(Dispatchers.IO) {
-                    db.noteDao().getAll()
-                }
+                val result = RetrofitClient.apiService.getStudyNotes(
+                    apiKey = RetrofitClient.API_KEY,
+                    bearer = bearer,
+                    userIdFilter = "eq.$userId"
+                )
                 notes.clear()
                 notes.addAll(result)
                 adapter.notifyDataSetChanged()
 
-                // Toggle empty state
                 if (notes.isEmpty()) {
                     binding.layoutEmpty.visibility = View.VISIBLE
                     binding.rvNotes.visibility = View.GONE
@@ -82,21 +97,42 @@ class NoteActivity : AppCompatActivity() {
                     binding.rvNotes.visibility = View.VISIBLE
                 }
             } catch (e: Exception) {
-                Toast.makeText(this@NoteActivity, "Gagal memuat catatan: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this@NoteActivity,
+                    "Gagal memuat catatan dari Supabase",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
     }
 
-    private fun deleteNote(note: NoteEntity) {
+    private fun deleteNote(note: StudyNoteDto) {
+        val noteId = note.id ?: return
+        val bearer = SessionManager.getBearerToken(this) ?: return
+
         lifecycleScope.launch {
             try {
-                withContext(Dispatchers.IO) {
-                    db.noteDao().delete(note)
+                val response = RetrofitClient.apiService.deleteStudyNote(
+                    apiKey = RetrofitClient.API_KEY,
+                    bearer = bearer,
+                    idFilter = "eq.$noteId"
+                )
+                if (response.isSuccessful) {
+                    Toast.makeText(this@NoteActivity, "Catatan berhasil dihapus", Toast.LENGTH_SHORT).show()
+                    fetchNotes()
+                } else {
+                    Toast.makeText(
+                        this@NoteActivity,
+                        "Gagal menghapus (${response.code()})",
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
-                Toast.makeText(this@NoteActivity, "Catatan berhasil dihapus", Toast.LENGTH_SHORT).show()
-                fetchNotes()
             } catch (e: Exception) {
-                Toast.makeText(this@NoteActivity, "Gagal menghapus catatan: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this@NoteActivity,
+                    "Koneksi gagal saat menghapus catatan",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
     }

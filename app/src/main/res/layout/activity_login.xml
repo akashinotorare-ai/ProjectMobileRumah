@@ -8,7 +8,6 @@
     android:background="@color/White"
     tools:context=".LoginActivity">
 
-    <!-- Header Toolbar dengan Tombol Kembali (Modul 5 Tahap 2) -->
     <ImageView
         android:id="@+id/btnBack"
         android:layout_width="40dp"
@@ -68,17 +67,16 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:fontFamily="@font/plus_jakarta_sans_regular"
-                android:text="Lanjutkan ekspedisi belajar berbagai bahasa bersama Bangbo."
+                android:text="Lanjutkan ekspedisi belajar Bahasa Inggris bersama Bangbo."
                 android:textColor="@color/Gray"
                 android:textSize="14sp" />
 
-            <!-- Input Username / Email (Modul 9 Tahap 1) -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:fontFamily="@font/spacegrotesk"
-                android:text="EMAIL ATAU USERNAME"
+                android:text="EMAIL"
                 android:textColor="@color/Gray"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -107,7 +105,6 @@
                     android:textSize="14sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Input Password (Modul 9 Tahap 1.3) -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -143,7 +140,6 @@
                     android:textSize="14sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Row Ingat Saya & Lupa Sandi -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -173,7 +169,6 @@
                     android:textSize="12sp" />
             </RelativeLayout>
 
-            <!-- Tombol Masuk ke Bangbo (Modul 9 MaterialButton) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogin"
                 style="@style/Widget.MaterialComponents.Button"
@@ -189,7 +184,6 @@
                 app:cornerRadius="27dp"
                 app:elevation="0dp" />
 
-            <!-- Divider Sosial Login -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -219,7 +213,6 @@
                     android:background="@color/Gray_Light" />
             </LinearLayout>
 
-            <!-- Tombol Google & Apple -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -267,7 +260,6 @@
                     app:strokeWidth="1dp" />
             </LinearLayout>
 
-            <!-- Link ke Register -->
             <TextView
                 android:id="@+id/tvToRegister"
                 android:layout_width="wrap_content"

@@ -8,7 +8,6 @@
     android:background="@color/White"
     tools:context=".TutorialScreenActivity">
 
-    <!-- ViewPager2 untuk 3 Halaman Onboarding (Modul 9 Tahap 5) -->
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/tutorialModuleViewPager"
         android:layout_width="0dp"
@@ -18,7 +17,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Penanda Titik Halaman (Modul 9 Tahap 6) -->
     <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
         android:id="@+id/dot_indicator"
         android:layout_width="wrap_content"
@@ -34,7 +32,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Tombol 1: MULAI SEKARANG (Grand Design Bangbo) -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnMulaiSekarang"
         style="@style/Widget.MaterialComponents.Button"
@@ -54,7 +51,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Tombol 2: SAYA SUDAH PUNYA AKUN (Grand Design Bangbo) -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSudahPunyaAkun"
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"

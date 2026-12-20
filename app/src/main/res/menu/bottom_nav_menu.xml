@@ -13,10 +13,6 @@
         android:icon="@drawable/ic_nav_dict"
         android:title="Kamus" />
     <item
-        android:id="@+id/nav_target"
-        android:icon="@drawable/ic_nav_target"
-        android:title="Target" />
-    <item
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_nav_profile"
         android:title="Profil" />

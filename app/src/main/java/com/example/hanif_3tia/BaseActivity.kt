@@ -10,7 +10,6 @@ import com.example.hanif_3tia.Home.HomeFragment
 import com.example.hanif_3tia.Module.ModuleFragment
 import com.example.hanif_3tia.More.MoreFragment
 import com.example.hanif_3tia.Quiz.QuizFragment
-import com.example.hanif_3tia.Target.TargetFragment
 import com.example.hanif_3tia.databinding.ActivityBaseBinding
 
 class BaseActivity : AppCompatActivity() {
@@ -23,19 +22,16 @@ class BaseActivity : AppCompatActivity() {
         binding = ActivityBaseBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Modul 7 Tahap 1.4: Mengatur insets bawah = 0 agar Bottom Navigation tidak ada jarak kosong
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
             insets
         }
 
-        // Tampilkan HomeFragment secara default (Modul 7 Tahap 1.5)
         if (savedInstanceState == null) {
             replaceFragment(HomeFragment())
         }
 
-        // Navigasi 5 Tab Bottom Navigation (Modul 7)
         binding.bottomNavView.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_home -> {
@@ -50,10 +46,6 @@ class BaseActivity : AppCompatActivity() {
                     replaceFragment(ModuleFragment())
                     true
                 }
-                R.id.nav_target -> {
-                    replaceFragment(TargetFragment())
-                    true
-                }
                 R.id.nav_profile -> {
                     replaceFragment(MoreFragment())
                     true
@@ -63,7 +55,6 @@ class BaseActivity : AppCompatActivity() {
         }
     }
 
-    // Modul 6 Tahap 4.4 & Modul 7 Tahap 1.5: Fungsi Mengganti Isi Fragment Container
     private fun replaceFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
             .replace(binding.fragmentContainer.id, fragment)

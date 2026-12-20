@@ -34,7 +34,7 @@
                 android:textColor="@color/Black_Solid"
                 android:textSize="11sp"
                 android:textStyle="bold"
-                android:text="🇯🇵 Bahasa Jepang" />
+                android:text="📖 Grammar" />
 
             <View
                 android:layout_width="0dp"

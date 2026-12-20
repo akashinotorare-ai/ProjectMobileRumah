@@ -8,12 +8,11 @@
     android:background="@color/White"
     tools:context=".Module.ModuleActivity">
 
-    <!-- Toolbar dengan Tombol Kembali (Modul 5 Tahap 2 & Modul 7 Tantangan 5.4) -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/White"
+        android:background="#FFD600"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -37,7 +36,6 @@
             android:paddingHorizontal="24dp"
             android:paddingBottom="40dp">
 
-            <!-- Card Hafalan Utama (Grand Design Bangbo) -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/cardFlashcard"
                 android:layout_width="match_parent"
@@ -56,14 +54,13 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <!-- Kata Utama (Sender) -->
                 <TextView
                     android:id="@+id/sender"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:fontFamily="@font/spacegrotesk"
-                    android:text="Good Morning (おはよう)"
+                    android:text="Good Morning"
                     android:textColor="@color/Black_Solid"
                     android:textSize="22sp"
                     android:textStyle="bold"
@@ -71,30 +68,11 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/ivVocabAvatar" />
 
-                <!-- Teks Bantu Baca (Furigana / Romaji) -->
-                <TextView
-                    android:id="@+id/tvBantuBacaText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:background="@drawable/bg_chip_status"
-                    android:fontFamily="@font/jetbrainsmono"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="4dp"
-                    android:text="Cara baca: [o-ha-you]"
-                    android:textColor="@color/Black_Solid"
-                    android:textSize="12sp"
-                    android:visibility="gone"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/sender" />
-
-                <!-- Arti / Terjemahan (Message) -->
                 <TextView
                     android:id="@+id/message"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="12dp"
                     android:fontFamily="@font/plus_jakarta_sans_regular"
                     android:gravity="center"
                     android:text="Selamat pagi (sapaan ramah sehari-hari)"
@@ -102,58 +80,10 @@
                     android:textSize="15sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvBantuBacaText" />
-
-                <View
-                    android:id="@+id/dividerCard"
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="20dp"
-                    android:background="@color/Gray_Light"
-                    app:layout_constraintTop_toBottomOf="@+id/message" />
-
-                <!-- Tombol Aksi: Bantu Baca & Audio Pelafalan -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:orientation="horizontal"
-                    app:layout_constraintTop_toBottomOf="@+id/dividerCard">
-
-                    <!-- Tombol Bantu Baca (Fitur Bahasa Jepang) -->
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnBantuBaca"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                        android:layout_width="0dp"
-                        android:layout_height="46dp"
-                        android:layout_marginEnd="6dp"
-                        android:layout_weight="1"
-                        android:fontFamily="@font/spacegrotesk"
-                        android:text="BANTU BACA"
-                        android:textColor="@color/Black_Solid"
-                        android:textSize="11sp"
-                        app:cornerRadius="23dp"
-                        app:strokeColor="@color/Gray_Light" />
-
-                    <!-- Tombol Audio Listening (Fitur Bahasa Inggris) -->
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnAudio"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                        android:layout_width="0dp"
-                        android:layout_height="46dp"
-                        android:layout_marginStart="6dp"
-                        android:layout_weight="1"
-                        android:fontFamily="@font/spacegrotesk"
-                        android:text="🔊 DENGAR"
-                        android:textColor="@color/Black_Solid"
-                        android:textSize="11sp"
-                        app:cornerRadius="23dp"
-                        app:strokeColor="@color/Gray_Light" />
-                </LinearLayout>
+                    app:layout_constraintTop_toBottomOf="@+id/sender" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Card Contoh Penggunaan Kalimat -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -179,7 +109,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:fontFamily="@font/plus_jakarta_sans_regular"
-                    android:text="&quot;Good morning, Tanaka-san! Let's study English and Japanese with Bangbo today!&quot;"
+                    android:text="&quot;Good morning, everyone! Let's study English with Bangbo today!&quot;"
                     android:textColor="@color/Gray"
                     android:textSize="13sp"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -187,7 +117,6 @@
                     app:layout_constraintTop_toBottomOf="@+id/tvExampleHeader" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Tombol Tandai Sudah Dihafal -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnMarkMemorized"
                 style="@style/Widget.MaterialComponents.Button"

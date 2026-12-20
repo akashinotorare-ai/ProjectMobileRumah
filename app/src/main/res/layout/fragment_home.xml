@@ -7,7 +7,6 @@
     android:background="@color/White"
     tools:context=".Home.HomeFragment">
 
-    <!-- Top Status Bar: Bab, Streak, XP (Grand Design Bangbo) -->
     <LinearLayout
         android:id="@+id/topStatusBar"
         android:layout_width="match_parent"
@@ -22,14 +21,13 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Chip Bab -->
         <TextView
             android:id="@+id/chipBab"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_chip_status"
             android:fontFamily="@font/spacegrotesk"
-            android:text="BAB 1"
+            android:text="BAB 1 • Beginner"
             android:textColor="@color/Black_Solid"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -39,35 +37,6 @@
             android:layout_height="1dp"
             android:layout_weight="1" />
 
-        <!-- Chip Streak Api -->
-        <LinearLayout
-            android:id="@+id/chipStreak"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
-            android:background="@drawable/bg_chip_status"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:contentDescription="Streak"
-                android:src="@drawable/ic_fire" />
-
-            <TextView
-                android:id="@+id/tvStreak"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:fontFamily="@font/jetbrainsmono"
-                android:text="14 HARI"
-                android:textColor="#FF6D00"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <!-- Chip XP Kilat -->
         <LinearLayout
             android:id="@+id/chipXp"
             android:layout_width="wrap_content"
@@ -88,14 +57,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:fontFamily="@font/jetbrainsmono"
-                android:text="1,420 XP"
+                android:text="0 XP"
                 android:textColor="#0091EA"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Scrollable Content: Target Harian Card & Jalur Belajar Berkelok (Modul 5 NestedScrollView) -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollViewPath"
         android:layout_width="match_parent"
@@ -112,95 +80,15 @@
             android:paddingHorizontal="16dp"
             android:paddingTop="16dp">
 
-            <!-- Card Target Harian -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/cardTargetHarian"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_rounded_card"
-                android:padding="16dp"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <ImageView
-                    android:id="@+id/ivTargetIcon"
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:background="@drawable/bg_chip_status"
-                    android:contentDescription="Target"
-                    android:padding="8dp"
-                    android:src="@drawable/ic_nav_target"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:tint="@color/Black_Solid" />
-
-                <TextView
-                    android:id="@+id/tvTargetTitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginEnd="8dp"
-                    android:fontFamily="@font/spacegrotesk"
-                    android:text="Target Harian: 30 XP"
-                    android:textColor="@color/Black_Solid"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:layout_constraintEnd_toStartOf="@+id/tvTargetProgress"
-                    app:layout_constraintStart_toEndOf="@+id/ivTargetIcon"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvTargetSubtitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginTop="2dp"
-                    android:fontFamily="@font/plus_jakarta_sans_regular"
-                    android:text="Selesaikan 1 sesi lagi untuk capai streak"
-                    android:textColor="@color/Gray"
-                    android:textSize="11sp"
-                    app:layout_constraintEnd_toStartOf="@+id/tvTargetProgress"
-                    app:layout_constraintStart_toEndOf="@+id/ivTargetIcon"
-                    app:layout_constraintTop_toBottomOf="@+id/tvTargetTitle" />
-
-                <TextView
-                    android:id="@+id/tvTargetProgress"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/jetbrainsmono"
-                    android:text="20 / 30 XP"
-                    android:textColor="@color/Black_Solid"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <ProgressBar
-                    android:id="@+id/progressBarTarget"
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="0dp"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="12dp"
-                    android:max="30"
-                    android:progress="20"
-                    android:progressTint="@color/Yellow"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/ivTargetIcon" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Card Catatan Belajar Bangbo (Room Database) -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/cardNotesBanner"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
                 android:background="@drawable/bg_rounded_card"
                 android:clickable="true"
                 android:focusable="true"
                 android:padding="16dp"
-                app:layout_constraintTop_toBottomOf="@+id/cardTargetHarian">
+                app:layout_constraintTop_toTopOf="parent">
 
                 <ImageView
                     android:id="@+id/ivNotesBannerIcon"
@@ -236,7 +124,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_marginTop="2dp"
                     android:fontFamily="@font/plus_jakarta_sans_regular"
-                    android:text="Simpan rangkuman materi lokal (Room Database)"
+                    android:text="Simpan rangkuman materi"
                     android:textColor="@color/Gray"
                     android:textSize="11sp"
                     app:layout_constraintEnd_toStartOf="@+id/ivNotesBannerArrow"
@@ -257,15 +145,27 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- ================= JALUR BELAJAR BERKELOK (S-CURVE) ================= -->
+            <TextView
+                android:id="@+id/badgeStart1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/bg_start_badge"
+                android:fontFamily="@font/spacegrotesk"
+                android:text="START!"
+                android:textColor="@color/White"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toTopOf="@+id/node1"
+                app:layout_constraintEnd_toEndOf="@+id/node1"
+                app:layout_constraintStart_toStartOf="@+id/node1" />
 
-            <!-- NODE 1 (Selesai): Tata Bahasa -->
             <FrameLayout
                 android:id="@+id/node1"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:layout_marginTop="32dp"
-                android:background="@drawable/bg_node_completed"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_marginTop="36dp"
+                android:background="@drawable/bg_node_active"
                 android:clickable="true"
                 android:focusable="true"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -274,13 +174,26 @@
                 app:layout_constraintTop_toBottomOf="@+id/cardNotesBanner">
 
                 <ImageView
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
+                    android:id="@+id/ivNode1"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
                     android:layout_gravity="center"
                     android:layout_marginBottom="3dp"
-                    android:contentDescription="Selesai"
-                    android:src="@drawable/ic_check" />
+                    android:contentDescription="Tata Bahasa"
+                    android:src="@drawable/ic_star"
+                    app:tint="@color/Black_Solid" />
             </FrameLayout>
+
+            <ImageView
+                android:id="@+id/ivFloatingMascot"
+                android:layout_width="82dp"
+                android:layout_height="82dp"
+                android:layout_marginStart="16dp"
+                android:contentDescription="Maskot Bangbo"
+                android:src="@drawable/logo_light"
+                app:layout_constraintBottom_toBottomOf="@+id/node1"
+                app:layout_constraintStart_toEndOf="@+id/node1"
+                app:layout_constraintTop_toTopOf="@+id/node1" />
 
             <TextView
                 android:id="@+id/tvNode1Title"
@@ -296,7 +209,6 @@
                 app:layout_constraintStart_toStartOf="@+id/node1"
                 app:layout_constraintTop_toBottomOf="@+id/node1" />
 
-            <!-- Konektor Node 1 ke Node 2 (Miring ke Kiri) -->
             <View
                 android:id="@+id/conn1_2"
                 android:layout_width="4dp"
@@ -307,13 +219,28 @@
                 app:layout_constraintStart_toStartOf="@+id/node2"
                 app:layout_constraintTop_toBottomOf="@+id/tvNode1Title" />
 
-            <!-- NODE 2 (Selesai): Kosakata (Geser ke Kiri) -->
+            <TextView
+                android:id="@+id/badgeStart2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/bg_start_badge"
+                android:fontFamily="@font/spacegrotesk"
+                android:text="START!"
+                android:textColor="@color/White"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintBottom_toTopOf="@+id/node2"
+                app:layout_constraintEnd_toEndOf="@+id/node2"
+                app:layout_constraintStart_toStartOf="@+id/node2" />
+
             <FrameLayout
                 android:id="@+id/node2"
                 android:layout_width="72dp"
                 android:layout_height="72dp"
                 android:layout_marginTop="32dp"
-                android:background="@drawable/bg_node_completed"
+                android:background="@drawable/bg_node_locked"
                 android:clickable="true"
                 android:focusable="true"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -322,12 +249,13 @@
                 app:layout_constraintTop_toBottomOf="@+id/conn1_2">
 
                 <ImageView
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
+                    android:id="@+id/ivNode2"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
                     android:layout_gravity="center"
                     android:layout_marginBottom="3dp"
-                    android:contentDescription="Selesai"
-                    android:src="@drawable/ic_check" />
+                    android:contentDescription="Kosakata"
+                    android:src="@drawable/ic_lock" />
             </FrameLayout>
 
             <TextView
@@ -337,14 +265,13 @@
                 android:layout_marginTop="4dp"
                 android:fontFamily="@font/spacegrotesk"
                 android:text="Kosakata"
-                android:textColor="@color/Black_Solid"
+                android:textColor="@color/Gray"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="@+id/node2"
                 app:layout_constraintStart_toStartOf="@+id/node2"
                 app:layout_constraintTop_toBottomOf="@+id/node2" />
 
-            <!-- Konektor Node 2 ke Node 3 (Miring ke Kanan) -->
             <View
                 android:id="@+id/conn2_3"
                 android:layout_width="4dp"
@@ -355,29 +282,28 @@
                 app:layout_constraintStart_toStartOf="@+id/node2"
                 app:layout_constraintTop_toBottomOf="@+id/tvNode2Title" />
 
-            <!-- START BADGE di atas Node 3 Aktif -->
             <TextView
-                android:id="@+id/badgeStart"
+                android:id="@+id/badgeStart3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="4dp"
                 android:background="@drawable/bg_start_badge"
                 android:fontFamily="@font/spacegrotesk"
                 android:text="START!"
-                android:textColor="@color/Yellow"
+                android:textColor="@color/White"
                 android:textSize="11sp"
                 android:textStyle="bold"
+                android:visibility="gone"
                 app:layout_constraintBottom_toTopOf="@+id/node3"
                 app:layout_constraintEnd_toEndOf="@+id/node3"
                 app:layout_constraintStart_toStartOf="@+id/node3" />
 
-            <!-- NODE 3 (Aktif): Perkenalan (Geser ke Kanan) -->
             <FrameLayout
                 android:id="@+id/node3"
-                android:layout_width="76dp"
-                android:layout_height="76dp"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
                 android:layout_marginTop="32dp"
-                android:background="@drawable/bg_node_active"
+                android:background="@drawable/bg_node_locked"
                 android:clickable="true"
                 android:focusable="true"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -386,13 +312,13 @@
                 app:layout_constraintTop_toBottomOf="@+id/conn2_3">
 
                 <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
+                    android:id="@+id/ivNode3"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
                     android:layout_gravity="center"
-                    android:layout_marginBottom="4dp"
-                    android:contentDescription="Mulai"
-                    android:src="@drawable/ic_star"
-                    app:tint="@color/Black_Solid" />
+                    android:layout_marginBottom="3dp"
+                    android:contentDescription="Perkenalan"
+                    android:src="@drawable/ic_lock" />
             </FrameLayout>
 
             <TextView
@@ -402,26 +328,13 @@
                 android:layout_marginTop="4dp"
                 android:fontFamily="@font/spacegrotesk"
                 android:text="Perkenalan"
-                android:textColor="@color/Black_Solid"
+                android:textColor="@color/Gray"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="@+id/node3"
                 app:layout_constraintStart_toStartOf="@+id/node3"
                 app:layout_constraintTop_toBottomOf="@+id/node3" />
 
-            <!-- Maskot Bangboo Berdiri di Samping Node Aktif -->
-            <ImageView
-                android:id="@+id/ivFloatingMascot"
-                android:layout_width="86dp"
-                android:layout_height="86dp"
-                android:layout_marginStart="16dp"
-                android:contentDescription="Maskot Bangboo Cheering"
-                android:src="@drawable/logo_light"
-                app:layout_constraintBottom_toBottomOf="@+id/node3"
-                app:layout_constraintStart_toEndOf="@+id/node3"
-                app:layout_constraintTop_toTopOf="@+id/node3" />
-
-            <!-- Konektor Node 3 ke Node 4 (Miring ke Tengah) -->
             <View
                 android:id="@+id/conn3_4"
                 android:layout_width="4dp"
@@ -432,11 +345,26 @@
                 app:layout_constraintStart_toStartOf="@+id/node4"
                 app:layout_constraintTop_toBottomOf="@+id/tvNode3Title" />
 
-            <!-- NODE 4 (Terkunci): Sapaan (Geser ke Tengah/Kiri) -->
+            <TextView
+                android:id="@+id/badgeStart4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/bg_start_badge"
+                android:fontFamily="@font/spacegrotesk"
+                android:text="START!"
+                android:textColor="@color/White"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintBottom_toTopOf="@+id/node4"
+                app:layout_constraintEnd_toEndOf="@+id/node4"
+                app:layout_constraintStart_toStartOf="@+id/node4" />
+
             <FrameLayout
                 android:id="@+id/node4"
-                android:layout_width="70dp"
-                android:layout_height="70dp"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
                 android:layout_marginTop="32dp"
                 android:background="@drawable/bg_node_locked"
                 android:clickable="true"
@@ -447,11 +375,12 @@
                 app:layout_constraintTop_toBottomOf="@+id/conn3_4">
 
                 <ImageView
+                    android:id="@+id/ivNode4"
                     android:layout_width="28dp"
                     android:layout_height="28dp"
                     android:layout_gravity="center"
                     android:layout_marginBottom="3dp"
-                    android:contentDescription="Terkunci"
+                    android:contentDescription="Sapaan"
                     android:src="@drawable/ic_lock" />
             </FrameLayout>
 
@@ -464,11 +393,11 @@
                 android:text="Sapaan"
                 android:textColor="@color/Gray"
                 android:textSize="12sp"
+                android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="@+id/node4"
                 app:layout_constraintStart_toStartOf="@+id/node4"
                 app:layout_constraintTop_toBottomOf="@+id/node4" />
 
-            <!-- Konektor Node 4 ke Node 5 -->
             <View
                 android:id="@+id/conn4_5"
                 android:layout_width="4dp"
@@ -479,11 +408,26 @@
                 app:layout_constraintStart_toStartOf="@+id/node4"
                 app:layout_constraintTop_toBottomOf="@+id/tvNode4Title" />
 
-            <!-- NODE 5 (Terkunci): Angka &amp; Waktu -->
+            <TextView
+                android:id="@+id/badgeStart5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/bg_start_badge"
+                android:fontFamily="@font/spacegrotesk"
+                android:text="START!"
+                android:textColor="@color/White"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintBottom_toTopOf="@+id/node5"
+                app:layout_constraintEnd_toEndOf="@+id/node5"
+                app:layout_constraintStart_toStartOf="@+id/node5" />
+
             <FrameLayout
                 android:id="@+id/node5"
-                android:layout_width="70dp"
-                android:layout_height="70dp"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
                 android:layout_marginTop="32dp"
                 android:background="@drawable/bg_node_locked"
                 android:clickable="true"
@@ -494,11 +438,12 @@
                 app:layout_constraintTop_toBottomOf="@+id/conn4_5">
 
                 <ImageView
+                    android:id="@+id/ivNode5"
                     android:layout_width="28dp"
                     android:layout_height="28dp"
                     android:layout_gravity="center"
                     android:layout_marginBottom="3dp"
-                    android:contentDescription="Terkunci"
+                    android:contentDescription="Angka &amp; Waktu"
                     android:src="@drawable/ic_lock" />
             </FrameLayout>
 
@@ -511,6 +456,7 @@
                 android:text="Angka &amp; Waktu"
                 android:textColor="@color/Gray"
                 android:textSize="12sp"
+                android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="@+id/node5"
                 app:layout_constraintStart_toStartOf="@+id/node5"
                 app:layout_constraintTop_toBottomOf="@+id/node5" />

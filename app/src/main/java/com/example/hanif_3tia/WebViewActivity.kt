@@ -24,7 +24,6 @@ class WebViewActivity : AppCompatActivity() {
             insets
         }
 
-        // Modul 5 Tahap 5: Setup Toolbar dengan Tombol Kembali
         setSupportActionBar(binding.toolbar)
         supportActionBar?.apply {
             title = "Web PCR"
@@ -33,7 +32,6 @@ class WebViewActivity : AppCompatActivity() {
             setHomeAsUpIndicator(R.drawable.ic_arrow_back)
         }
 
-        // Modul 5 Tahap 5: Muat Halaman Web
         binding.webView.webViewClient = WebViewClient()
         binding.webView.settings.javaScriptEnabled = true
         binding.webView.loadUrl("https://pcr.ac.id")

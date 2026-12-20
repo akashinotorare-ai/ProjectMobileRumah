@@ -11,7 +11,7 @@
         android:id="@+id/toolbar"
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/Yellow"
+        android:background="#FFD600"
         app:title="Catatan Belajar Bangbo"
         app:titleTextColor="@color/Black_Solid"
         app:navigationIcon="@drawable/ic_arrow_back"
@@ -57,7 +57,6 @@
             android:text="Tekan tombol (+) di bawah untuk membuat catatan baru" />
     </LinearLayout>
 
-    <!-- Modul 12 Tahap 05 & 07: RecyclerView daftar catatan -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvNotes"
         android:layout_width="0dp"
@@ -69,7 +68,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Modul 12 Tahap 05: Floating Action Button (+) -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAddNote"
         android:layout_width="wrap_content"

@@ -6,7 +6,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.hanif_3tia.data.api.RetrofitClient
 import com.example.hanif_3tia.databinding.ActivityDetailBinding
+import kotlinx.coroutines.launch
 
 class DetailActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetailBinding
@@ -23,12 +26,14 @@ class DetailActivity : AppCompatActivity() {
             insets
         }
 
-        val moduleName = intent.getStringExtra("MODULE_NAME") ?: "Perkenalan"
+        val moduleName = intent.getStringExtra("MODULE_NAME") ?: "English Grammar Dasar"
+        val nodeIndex = intent.getIntExtra("NODE_INDEX", -1)
+        binding.tvDetailTitle.text = moduleName
 
         setSupportActionBar(binding.toolbar)
         supportActionBar?.apply {
             title = "Materi: $moduleName"
-            subtitle = "Ekspedisi Belajar Bangbo"
+            subtitle = "Bangbo English Learning"
             setDisplayHomeAsUpEnabled(true)
             setDisplayShowHomeEnabled(true)
             setHomeAsUpIndicator(R.drawable.ic_arrow_back)
@@ -36,6 +41,30 @@ class DetailActivity : AppCompatActivity() {
 
         binding.toolbar.setNavigationOnClickListener {
             onBackPressedDispatcher.onBackPressed()
+        }
+
+        loadModuleFromSupabase(nodeIndex, moduleName)
+    }
+
+    private fun loadModuleFromSupabase(nodeIndex: Int, moduleName: String) {
+        lifecycleScope.launch {
+            try {
+                val modules = RetrofitClient.apiService.getLearningModules(
+                    apiKey = RetrofitClient.API_KEY
+                )
+                val target = if (nodeIndex >= 0) {
+                    modules.firstOrNull { it.nodeIndex == nodeIndex }
+                } else {
+                    modules.firstOrNull { it.moduleName.equals(moduleName, ignoreCase = true) }
+                }
+                if (target != null) {
+                    binding.tvDetailTitle.text = target.moduleName
+                    supportActionBar?.title = "Materi: ${target.moduleName}"
+                    binding.tvDetailText.text = target.summary
+                    binding.tvSyllabusContent.text = target.syllabus
+                }
+            } catch (_: Exception) {
+            }
         }
     }
 

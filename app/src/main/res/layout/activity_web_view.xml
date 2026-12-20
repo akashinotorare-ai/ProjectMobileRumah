@@ -7,7 +7,6 @@
     android:layout_height="match_parent"
     tools:context=".WebViewActivity">
 
-    <!-- Header Toolbar dengan Tombol Kembali (Modul 5 Tahap 5) -->
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBar"
         android:layout_width="match_parent"
@@ -18,7 +17,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@color/White"
+            android:background="#FFD600"
             app:title="Web Merdeka • PCR"
             app:titleTextColor="@color/Black_Solid" />
     </com.google.android.material.appbar.AppBarLayout>

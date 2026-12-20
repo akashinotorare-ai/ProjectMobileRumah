@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Palet Warna Utama Bangbo -->
+
     <color name="White">#FFFFFF</color>
     <color name="Surface">#F6F8FA</color>
     <color name="Yellow">#FFE600</color>
@@ -15,7 +15,6 @@
     <color name="Green_Dark">#46A302</color>
     <color name="Red_Error">#EA2B2B</color>
 
-    <!-- Warna DotsIndicator & Tutorial -->
     <color name="dot_selected">#0F1115</color>
     <color name="dot_unselected">#D1D5DB</color>
     <color name="tutorial_blue">#64B5F6</color>

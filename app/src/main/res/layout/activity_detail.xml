@@ -5,18 +5,17 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".DetailActivity"
-    android:background="@color/White">
+    android:background="@color/White"
+    tools:context=".DetailActivity">
 
     <View
         android:id="@+id/background_header"
         android:layout_width="0dp"
         android:layout_height="100dp"
         android:background="@drawable/bg_header_wave"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
@@ -24,103 +23,97 @@
         android:layout_height="?attr/actionBarSize"
         android:background="#FFD600"
         app:elevation="0dp"
-        app:title="Home"
-        app:titleTextColor="@color/Black_Solid"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:title="Review Materi"
+        app:titleTextColor="@color/Black_Solid" />
 
-    <TextView
-        android:id="@+id/tvDetailTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="44dp"
-        android:text="Pembelajaran Python"
-        android:fontFamily="@font/spacegrotesk"
-        android:textColor="@color/Black_Solid"
-        android:textSize="25sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.117"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar" />
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cvDetailIsi"
-        android:layout_width="370dp"
-        android:layout_height="100dp"
-        android:layout_marginTop="12dp"
-        app:cardBackgroundColor="@color/Surface"
-        app:cardElevation="3dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.487"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvDetailTitle">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="343dp"
-            android:layout_height="match_parent"
-            android:layout_margin="10dp">
-
-            <TextView
-                android:id="@+id/tvDetailText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="LoremIpsum"
-                android:fontFamily="@font/plus_jakarta_sans_regular"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <TextView
-        android:id="@+id/tvSilabusTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="48dp"
-        android:text="Silabus Pembelajaran"
-        android:textColor="@color/Black_Solid"
-        android:fontFamily="@font/spacegrotesk"
-        android:textSize="17sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.081"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/cvDetailIsi" />
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cvSillabusIsi"
-        android:layout_width="370dp"
-        android:layout_height="300dp"
-        app:cardBackgroundColor="@color/Surface"
-        app:cardElevation="3dp"
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.487"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvSilabusTitle"
-        app:layout_constraintVertical_bias="0.057">
+        app:layout_constraintTop_toBottomOf="@+id/toolbar">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="343dp"
-            android:layout_height="match_parent"
-            android:layout_margin="10dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="32dp"
+            android:paddingBottom="32dp">
 
             <TextView
-                android:id="@+id/textView4"
-                android:layout_width="wrap_content"
+                android:id="@+id/tvDetailTitle"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Lorem Ipsum"
-                android:fontFamily="@font/plus_jakarta_sans_regular"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </com.google.android.material.card.MaterialCardView>
+                android:fontFamily="@font/spacegrotesk"
+                android:text="English Grammar Dasar"
+                android:textColor="@color/Black_Solid"
+                android:textSize="24sp"
+                android:textStyle="bold" />
 
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cvDetailIsi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                app:cardBackgroundColor="@color/Surface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/Gray_Light"
+                app:strokeWidth="1.5dp">
 
+                <TextView
+                    android:id="@+id/tvDetailText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/plus_jakarta_sans_regular"
+                    android:lineSpacingExtra="4dp"
+                    android:padding="16dp"
+                    android:text="Ringkasan tata bahasa dasar Bahasa Inggris untuk menyusun kalimat sehari-hari dengan tepat. Mencakup penggunaan Subject-Verb Agreement, Simple Present Tense, dan kata ganti (Pronouns)."
+                    android:textColor="@color/Black_Solid"
+                    android:textSize="14sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/tvSilabusTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:fontFamily="@font/spacegrotesk"
+                android:text="Poin Penting &amp; Silabus"
+                android:textColor="@color/Black_Solid"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cvSillabusIsi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/Surface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/Gray_Light"
+                app:strokeWidth="1.5dp">
+
+                <TextView
+                    android:id="@+id/tvSyllabusContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/plus_jakarta_sans_regular"
+                    android:lineSpacingExtra="6dp"
+                    android:padding="16dp"
+                    android:text="1. Simple Present Tense\n• I / You / We / They + Verb 1 (Contoh: They study English every day.)\n• He / She / It + Verb 1 + s/es (Contoh: She speaks English fluently.)\n\n2. Penggunaan To Be (am / is / are)\n• I am a student.\n• He / She / It is ready.\n• You / We / They are friends.\n\n3. Articles (a / an / the)\n• Gunakan 'an' sebelum bunyi vokal (an apple, an hour).\n• Gunakan 'a' sebelum bunyi konsonan (a book, a university).\n\n4. Sapaan &amp; Ungkapan Umum\n• Good morning! / Nice to meet you! / Could you help me, please?"
+                    android:textColor="@color/Black_Solid"
+                    android:textSize="13sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -32,7 +32,21 @@
                 android:textColor="@color/Black_Solid"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                android:text="Arigatou" />
+                android:text="Appreciate" />
+
+            <TextView
+                android:id="@+id/tvMemorizedBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_chip_status"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/Green_Dark"
+                android:text="✓ Hafal"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/tvPartOfSpeech"
@@ -43,18 +57,8 @@
                 android:paddingVertical="2dp"
                 android:textSize="11sp"
                 android:textColor="@color/Black_Solid"
-                android:text="Ungkapan" />
+                android:text="Verb" />
         </LinearLayout>
-
-        <TextView
-            android:id="@+id/tvPhonetic"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:textColor="@color/Yellow_Primary"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            android:text="ありがとう (a-ri-ga-tou)" />
 
         <TextView
             android:id="@+id/tvMeaning"
@@ -63,7 +67,7 @@
             android:layout_marginTop="6dp"
             android:textColor="@color/Black_Solid"
             android:textSize="14sp"
-            android:text="Terima kasih" />
+            android:text="Menghargai / Berterima kasih" />
 
         <TextView
             android:id="@+id/tvExample"
@@ -73,7 +77,7 @@
             android:textColor="@color/Gray"
             android:textSize="12sp"
             android:fontFamily="@font/plus_jakarta_sans_regular"
-            android:text="Contoh: Doumo arigatou gozaimasu" />
+            android:text="Contoh: I really appreciate your help today." />
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

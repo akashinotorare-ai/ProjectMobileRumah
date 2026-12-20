@@ -15,7 +15,6 @@
         android:background="@color/White"
         app:elevation="0dp">
 
-
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
@@ -23,7 +22,6 @@
             android:background="#FFD600"
             app:title="Kamus &amp; Kosakata"
             app:titleTextColor="@color/Black_Solid" />
-
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/tab_layout"
@@ -39,7 +37,6 @@
             app:tabTextColor="@color/Gray" />
 
     </com.google.android.material.appbar.AppBarLayout>
-
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/view_pager"

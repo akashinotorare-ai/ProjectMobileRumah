@@ -42,7 +42,7 @@
         android:fontFamily="@font/plus_jakarta_sans_regular"
         android:gravity="center"
         android:lineSpacingExtra="4dp"
-        android:text="Lacak streak belajarmu, raih XP, dan capai target harian tanpa beban bersama robot Bangbo."
+        android:text="Kumpulkan XP, selesaikan setiap level, dan kuasai Bahasa Inggris tanpa beban bersama robot Bangbo."
         android:textColor="@color/Gray"
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"

@@ -8,7 +8,6 @@
     android:background="@color/White"
     tools:context=".BaseActivity">
 
-    <!-- Kontainer Fragment (Modul 6 & 7) -->
     <FrameLayout
         android:id="@+id/fragment_container"
         android:layout_width="0dp"
@@ -18,7 +17,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Garis Pemisah Tipis Atas Bottom Navigation -->
     <View
         android:id="@+id/navDivider"
         android:layout_width="0dp"
@@ -28,7 +26,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Bottom Navigation 5 Tab (Modul 7 Tahap 1) -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav_view"
         android:layout_width="0dp"
